@@ -29,4 +29,4 @@ jobs:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           RECIPIENTS: ${{ secrets.RECIPIENTS }}
         run: |
-          python happy_new_year.py
+          python new_year_wish.py

@@ -1,0 +1,32 @@
+name: New Year Voice Email Automation
+
+on:
+  schedule:
+    - cron: "31 18 31 12 *"   # 12:01 AM IST on 1 Jan
+  workflow_dispatch:         # manual run (optional)
+
+jobs:
+  send-wishes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run New Year Script
+        env:
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          RECIPIENTS: ${{ secrets.RECIPIENTS }}
+        run: |
+          python happy_new_year.py
